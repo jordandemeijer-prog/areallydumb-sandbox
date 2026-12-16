@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypeSprint — Typing Course</title>
+<style>
+:root{color-scheme:dark;--bg:#090912;--panel:#141423;--panel2:#1b1b2e;--purple:#9b7bff;--cyan:#68e1fd;--muted:#9898b2;--good:#69e6a6;--bad:#ff718b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#30205c 0%,transparent 55%),var(--bg);color:#f5f3ff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:24px}
+.app{width:min(900px,100%)}header{text-align:center;margin-bottom:26px} .logo{display:inline-flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px;font-size:14px;color:#c9baff}.logo span{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#a98cff,#6951d8);color:white;font-size:19px;box-shadow:0 6px 25px #8d6aff55}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:17px 0 8px;letter-spacing:-2px}h1 em{font-style:normal;color:var(--purple)}header p{margin:0;color:var(--muted)}
+.panel{background:linear-gradient(145deg,#19192b,#11111d);border:1px solid #ffffff16;border-radius:22px;padding:clamp(18px,4vw,32px);box-shadow:0 24px 80px #0007}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}.difficulty{display:flex;gap:8px;flex-wrap:wrap}.difficulty button,.action{border:1px solid #ffffff20;background:#222238;color:#d9d5ed;border-radius:12px;padding:10px 15px;font-weight:700;cursor:pointer;transition:.18s}.difficulty button:hover,.action:hover{border-color:var(--purple);transform:translateY(-1px)}.difficulty button.active{background:#392b63;border-color:var(--purple);color:white;box-shadow:0 0 0 3px #9b7bff18}.status{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}.stat{background:#0d0d18;border:1px solid #ffffff12;border-radius:15px;padding:14px}.stat small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}.stat strong{font-size:27px;font-variant-numeric:tabular-nums}.stat strong span{font-size:13px;color:var(--muted);font-weight:500}
+.wordbox{background:#0c0c17;border:1px solid #ffffff18;border-radius:18px;padding:28px 18px;text-align:center;margin-bottom:17px}.word-label{font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}.word{font-size:clamp(35px,8vw,60px);font-weight:850;letter-spacing:1px;margin:6px 0 0;overflow-wrap:anywhere}.word .done{color:var(--good)}.word .remaining{color:#f5f3ff}
+.inputrow{display:flex;gap:10px}.inputrow input{min-width:0;flex:1;background:#202034;border:1px solid #ffffff24;border-radius:13px;padding:16px 18px;color:white;font:600 19px system-ui;outline:none}.inputrow input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b7bff22}.inputrow input::placeholder{color:#77778f}.hint{min-height:25px;margin:10px 2px 0;color:var(--muted);font-size:13px}.hint.good{color:var(--good)}.hint.bad{color:var(--bad)}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}.progress-wrap{flex:1;min-width:170px}.progress-text{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:7px}.track{height:7px;border-radius:20px;background:#29293c;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:20px;transition:width .25s}
+.action.primary{background:linear-gradient(135deg,#9271f5,#684ed0);border:0;color:white;padding:12px 19px}.action:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.result{display:none;text-align:center;padding:18px 0 4px}.result h2{font-size:32px;margin:0 0 6px}.result p{color:var(--muted)}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.result-grid .stat{padding:18px 8px}.history{margin-top:22px;border-top:1px solid #ffffff14;padding-top:16px}.history h3{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.history-list{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#222238;border-radius:9px;padding:7px 10px;font-size:12px;color:#c8c4dc}
+@media(max-width:560px){body{padding:14px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:22px}.inputrow{flex-direction:column}.inputrow .action{width:100%}.wordbox{padding:22px 12px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="logo"><span>⌨</span> T Y P E S P R I N T</div><h1>Find your <em>typing flow.</em></h1><p>A little practice every day makes a faster typist.</p></header>
+<section class="panel">
+  <div class="topline"><div class="difficulty" aria-label="Choose difficulty">
+    <button class="active" data-level="easy">Easy</button><button data-level="medium">Medium</button><button data-level="hard">Hard</button>
+  </div><div class="status" id="levelInfo">Common English words · 10 words</div></div>
+  <div id="game">
+    <div class="stats">
+      <div class="stat"><small>Live WPM · 5 chars = 1 word</small><strong id="wpm">0</strong></div>
+      <div class="stat"><small>Words done</small><strong id="count">0 <span>/ 10</span></strong></div>
+      <div class="stat"><small>Accuracy</small><strong id="accuracy">100<span>%</span></strong></div>
+    </div>
+    <div class="wordbox"><div class="word-label">Type this word</div><div class="word" id="word">apple</div></div>
+    <div class="inputrow"><input id="typing" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Start typing here..." aria-label="Type the word shown"><button class="action primary" id="skip">Skip word</button></div>
+    <div class="hint" id="feedback" aria-live="polite">The timer starts when you begin typing. Press Enter to submit a word.</div>
+    <div class="bottom"><div class="progress-wrap"><div class="progress-text"><span>Course progress</span><span id="progressLabel">0 / 10</span></div><div class="track"><div class="bar" id="bar"></div></div></div><button class="action" id="restart">Restart</button></div>
+    <div class="history"><h3>Recent word times</h3><div class="history-list" id="history"><span class="chip">Your times will appear here</span></div></div>
+  </div>
+  <div class="result" id="result"><h2>Course complete! 🎉</h2><p>Great work. Here's how you did:</p><div class="result-grid">
+    <div class="stat"><small>Final WPM · 5 chars = 1 word</small><strong id="finalWpm">0</strong></div><div class="stat"><small>Average word time</small><strong id="avgTime">0<span>s</span></strong></div><div class="stat"><small>Accuracy</small><strong id="finalAccuracy">100<span>%</span></strong></div>
+  </div><button class="action primary" id="again">Play again</button></div>
+</section>
+</main>
+<script>
+const wordSets={
+ easy:["apple","house","water","happy","green","music","light","friend","table","smile","school","family","paper","bread","dream","plant","small","yellow","window","garden"],
+ medium:["journey","picture","morning","library","weather","careful","country","between","another","message","popular","kitchen","special","problem","minute","example","holiday","thought","without","forward"],
+ hard:["extraordinary","knowledge","rhythm","necessary","consequence","environment","achievement","temperature","architecture","independent","responsibility","communication","mysterious","determination","perspective","immediately"," pronunciation".trim(),"opportunity","recommendation","particularly"]
+};
+const $=id=>document.getElementById(id);
+let level="easy",words=[],index=0,startedAt=null,wordStartedAt=null,totalStart=null,wordTimes=[],attempts=0,correctChars=0,typedChars=0,finished=false;
+const total=10;
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function start(){words=shuffle(wordSets[level]).slice(0,total);index=0;startedAt=null;wordStartedAt=null;totalStart=null;wordTimes=[];attempts=0;correctChars=0;typedChars=0;finished=false;$("game").style.display="block";$("result").style.display="none";$("typing").disabled=false;$("typing").value="";$("typing").focus();$("levelInfo").textContent=({easy:"Common English words",medium:"Everyday vocabulary",hard:"Advanced English words"})[level]+" · "+total+" words";$("feedback").className="hint";$("feedback").textContent="The timer starts when you begin typing. Press Enter to submit a word.";render()}
+function render(){$("word").textContent=words[index]||"";$("count").innerHTML=index+' <span>/ '+total+'</span>';$("progressLabel").textContent=index+" / "+total;$("bar").style.width=(index/total*100)+"%";$("wpm").textContent=calcWpm();$("accuracy").innerHTML=accuracy()+'<span>%</span>';$("history").innerHTML=wordTimes.length?wordTimes.slice(-5).reverse().map(x=>'<span class="chip">'+escapeHtml(x.word)+' · '+x.time.toFixed(2)+'s</span>').join(""):'<span class="chip">Your times will appear here</span>'}
+function calcWpm(){if(!totalStart)return 0;let mins=(Date.now()-totalStart)/60000;let current=$("typing").value.length;let chars=typedChars+current;return mins>0?Math.round((chars/5)/mins):0}
+function accuracy(){return typedChars?Math.round(correctChars/typedChars*100):100}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("typing").addEventListener("input",()=>{let val=$("typing").value;if(val.length&&!startedAt){startedAt=Date.now();totalStart=startedAt;wordStartedAt=Date.now()}
+$("wpm").textContent=calcWpm();$("accuracy").innerHTML=accuracy()+'<span>%</span>';if(val===words[index])submitWord();else if(val.length>words[index].length){$("feedback").className="hint bad";$("feedback").textContent="Too many letters — correct the word and try again."}else{$("feedback").className="hint";$("feedback").textContent=val&& !words[index].startsWith(val)?"Check the spelling and keep going.":"Keep typing…"}});
+$("typing").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if($("typing").value.trim()===words[index])submitWord()}});
+function submitWord(){if(finished)return;let now=Date.now();if(!wordStartedAt)wordStartedAt=now;let seconds=(now-wordStartedAt)/1000;let typed=$("typing").value;typedChars+=typed.length;correctChars+=typed.length;wordTimes.push({word:words[index],time:seconds});attempts++;$("feedback").className="hint good";$("feedback").textContent="✓ "+seconds.toFixed(2)+" seconds — next word!";index++;if(index>=total){finish();return}wordStartedAt=now;$("typing").value="";render();$("typing").focus()}
+function finish(){finished=true;$("game").style.display="none";$("result").style.display="block";let elapsed=totalStart?(Date.now()-totalStart)/60000:0;let totalCharacters=wordTimes.reduce((sum,item)=>sum+item.word.length,0);let wpm=elapsed?Math.round((totalCharacters/5)/elapsed):0;let avg=wordTimes.reduce((s,x)=>s+x.time,0)/wordTimes.length;$("finalWpm").textContent=wpm;$("avgTime").innerHTML=avg.toFixed(2)+'<span>s</span>';$("finalAccuracy").innerHTML=accuracy()+'<span>%</span>';$("bar").style.width="100%";$("progressLabel").textContent=total+" / "+total}
+$("skip").addEventListener("click",()=>{if(finished)return;attempts++;$("feedback").className="hint bad";$("feedback").textContent="Skipped — the next word is coming up.";index++;if(index>=total){finish();return}wordStartedAt=Date.now();$("typing").value="";render();$("typing").focus()});
+$("restart").addEventListener("click",start);$("again").addEventListener("click",start);
+document.querySelectorAll("[data-level]").forEach(b=>b.addEventListener("click",()=>{level=b.dataset.level;document.querySelectorAll("[data-level]").forEach(x=>x.classList.toggle("active",x===b));start()}));
+start();
+</script>
+</body></html>
